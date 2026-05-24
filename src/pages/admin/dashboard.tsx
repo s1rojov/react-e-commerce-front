@@ -1,6 +1,5 @@
 import { Card, Row, Col, Statistic } from "antd";
 import {
-  ArrowUpOutlined,
   ShoppingCartOutlined,
   DollarOutlined,
   ShoppingOutlined,
