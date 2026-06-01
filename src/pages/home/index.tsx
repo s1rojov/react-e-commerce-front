@@ -21,7 +21,7 @@ export default function Home() {
       try {
         const data = await productService.getAllProducts();
         setProductList(data);
-        console.log(productList, loading);
+        // console.log(productList, loading);
       } catch (error: any) {
         message.error(error?.message || 'Xatolik yuz berdi');
         console.log(error);
@@ -70,11 +70,11 @@ export default function Home() {
         {/* {productList} */}
         {/* Mahsulotlar ro'yxati (Vue'dagi v-for o'rniga .map ishlatiladi) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {mockProducts.map((product) => (
+          {productList.map((product) => (
             <Card
-              key={product.id} // Vue'dagi :key bilan bir xil vazifa
+              key={product._id} // Vue'dagi :key bilan bir xil vazifa
               hoverable
-              cover={<img alt={product.name} src={product.image} className="h-64 object-cover" />}
+              cover={<img alt={product.name} src={product.img} className="h-64 object-cover" />}
               actions={[
                 <Button
                   type="primary"
@@ -86,11 +86,12 @@ export default function Home() {
               ]}
             >
               <Card.Meta
-                title={<span className="text-lg font-semibold">{product.name}</span>}
+                title={<span className="text-lg font-semibold">{product.title}</span>}
                 description={
                   <div>
+                    <p className="text-xl font-bold text-blue-600">Price: ${product.price}</p>
+                    <p className="text-xl font-bold text-red-600">Amount: {product.amount} dona</p>
                     <p className="text-gray-500 line-clamp-2 my-2">{product.description}</p>
-                    <p className="text-xl font-bold text-blue-600">${product.price}</p>
                   </div>
                 }
               />
